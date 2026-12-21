@@ -26,7 +26,7 @@ Always verify changes with `bash scripts/smoke_test.sh` (`--mode sim`) before en
 
 | Metric | Target / Baseline | Measured Result |
 | :--- | :--- | :--- |
-| Target Hardware | *Replace with target workstation / device* | — |
-| Local Model / Runtime | *Replace if applicable (e.g. PPLX 27B / Qwen 3.8 27B)* | — |
+| Target Hardware | *Replace with target workstation / device* | N/A |
+| Local Model / Runtime | *Replace if applicable (e.g. PPLX 27B / Qwen 3.8 27B)* | N/A |
 | Cloud Credits / External APIs | **0** | **0** |
-| End-to-End Runtime (`--mode sim`) | — | *TBD* |
+| End-to-End Runtime (`--mode sim`) | N/A | *TBD* |
