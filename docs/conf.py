@@ -1,28 +1,34 @@
 import os
+import sys
+from datetime import datetime
 
 # Configuration file for the Sphinx documentation builder.
-#
-# For the full list of built-in configuration values, see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+SRC_DIR = os.path.join(ROOT_DIR, "src")
+sys.path.insert(0, SRC_DIR)
+
 # -- Project information -----------------------------------------------------
-# https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'Sphinx Book Theme Template'
-copyright = '2025, Trushant Adeshara'
-author = 'Trushant Adeshara'
+project = "Project Name"
+author = "Trushant Adeshara"
+copyright = f"{datetime.now().year}, {author}"
+github_user = "trushant05"
+repo_slug = "project-slug"
+repo_url = f"https://github.com/{github_user}/{repo_slug}"
 
-# Read verson from the package
-with open(os.path.join(os.path.dirname(__file__), "..", "VERSION")) as f:
-    full_version = f.read().strip()
-    version = ".".join(full_version.split(".")[:3])
+version_file = os.path.join(ROOT_DIR, "VERSION")
+if os.path.exists(version_file):
+    with open(version_file, encoding="utf-8") as f:
+        full_version = f.read().strip()
+        version = ".".join(full_version.split(".")[:3])
+else:
+    version = "0.1.0"
+release = version
 
 # -- General configuration ---------------------------------------------------
-# https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 
-# Add any Sphinx extension module names here, as strings. They can be
-# extensions coming ith Sphinx (named 'sphinx.ext.*') or your custom
-# ones.
 extensions = [
     "autodocsumm",
     "myst_parser",
@@ -30,126 +36,177 @@ extensions = [
     "sphinx.ext.autosummary",
     "sphinx.ext.napoleon",
     "sphinx.ext.todo",
-    "sphinxemoji.sphinxemoji",
     "sphinx.ext.githubpages",
     "sphinx.ext.mathjax",
-    "sphinxcontrib.bibtex",
-    "sphinxcontrib.icon",
-    "sphinx_copybutton",
-    "sphinx_design",
     "sphinx.ext.intersphinx",
     "sphinx.ext.viewcode",
-    "sphinx_multiversion",
+    "sphinxemoji.sphinxemoji",
+    "sphinxcontrib.bibtex",
+    "sphinxcontrib.mermaid",
+    "sphinx_copybutton",
+    "sphinx_design",
+    "sphinx_togglebutton",
 ]
 
-# mathjax hacks
-mathjax3_config = {
-    "tex": {
-        "inlineMath": [["\\(", "\\)"]],
-        "displayMath": [["\\[", "\\]"]],
+# MyST Markdown configuration
+myst_enable_extensions = [
+    "colon_fence",
+    "deflist",
+    "fieldlist",
+    "tasklist",
+    "attrs_inline",
+    "attrs_block",
+    "substitution",
+    "dollarmath",
+    "amsmath",
+]
+myst_heading_anchors = 3
+
+# Dark-first Mermaid rendering (sphinxcontrib-mermaid 2.x config)
+mermaid_height = "auto"
+mermaid_dark_theme = "dark"
+mermaid_light_theme = "neutral"
+mermaid_fullscreen = True
+mermaid_init_config = {
+    "startOnLoad": False,
+    "flowchart": {
+        "curve": "basis",
+        "nodeSpacing": 44,
+        "rankSpacing": 56,
+        "padding": 18,
+        "htmlLabels": True,
+        "useMaxWidth": True,
+    },
+    "sequence": {
+        "mirrorActors": False,
+        "useMaxWidth": True,
+    },
+    "themeVariables": {
+        "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+        "fontSize": "14px",
     },
 }
 
-# panels hacks
-panels_add_bootstrap_css = False
-panels_add_fontawesome_css = True
-
-
-# Supported file extensions for source files
-source_suffix = {
-    '.rst': "restructuredtext",
-    '.md': "markdown",
+# MathJax configuration
+mathjax3_config = {
+    "tex": {
+        "inlineMath": [["\\(", "\\)"], ["$", "$"]],
+        "displayMath": [["\\[", "\\]"], ["$$", "$$"]],
+    },
 }
 
-# put type hints inside the signature instead of the description (easier to maintain)
+source_suffix = {
+    ".md": "markdown",
+    ".rst": "restructuredtext",
+}
+
+root_doc = "index"
+
+# Autodoc / Autosummary configuration
 autodoc_typehints = "signature"
-# autodoc_typehints_format = "fully-qualified"
-# document class *and* __init__ methods
-autoclass_content = "class"  #
-# separate class docstring from __init__ docstring
+autoclass_content = "class"
 autodoc_class_signature = "separated"
-# sort members by source order
 autodoc_member_order = "bysource"
-# inherit docstrings from base classes
 autodoc_inherit_docstrings = True
-# BibTeX configuration
-bibtex_bibfiles = ["source/_static/refs.bib"]
-# generate autosummary even if no references
 autosummary_generate = True
 autosummary_generate_overwrite = False
-# # default autodoc settings
 autodoc_default_options = {
     "autosummary": True,
 }
 
-# Add any paths that contain templates here, realative to this directory.
-templates_path = ['_templates']
+# Copybutton: strip common prompts automatically
+copybutton_prompt_text = r">>> |\.\.\. |\$ |In \[\d*\]: | {2,5}\.\.\.: "
+copybutton_prompt_is_regexp = True
 
-# List of patterns, relative to source directory, that match file and 
-# directories to ignore when looking for source files.
-# This pattern also affects html_static_path and html_extra_paths.
-exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', "README.md"]
+# BibTeX configuration
+bibtex_bibfiles = ["source/_static/refs.bib"]
 
-# -- Internationalization ----------------------------------------------------
+# Modern sphinx-design card directives (no legacy ^^^/+++ separators)
+sd_card_legacy_separators = False
 
-# specifying the natural language populates some key tags
+templates_path = ["_templates"]
+
+exclude_patterns = [
+    "_build",
+    "Thumbs.db",
+    ".DS_Store",
+    "README.md",
+]
+
 language = "en"
 
+# -- Syntax highlighting -----------------------------------------------------
+
+pygments_style = "default"
+pygments_dark_style = "github-dark"
+
 # -- Options for HTML output -------------------------------------------------
-# https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
-import sphinx_book_theme
-
-html_title = "Sphinx Book Theme Template"
-html_theme_path = [sphinx_book_theme.get_html_theme_path()]
+html_title = f"{project} Documentation"
+html_short_title = project
 html_theme = "sphinx_book_theme"
-#TODO Add logo of the project
-#html_favicon = "source/_static/favicon.ico"
+html_logo = "source/_static/images/logo.svg"
+html_favicon = "source/_static/images/logo.svg"
 html_show_copyright = True
 html_show_sphinx = False
-html_last_updated_fmt = "" # To reveal the build data in the pages meta
+html_last_updated_fmt = "%b %d, %Y"
 
-# Add any paths that contain custom static files (such as style sheets) here,
-# relative to this directory. They are coped after the builtin static files,
-# so a file named "default.css" will overwrite the builtin "default.css".
-html_static_path = ["source/_static/css"]
-html_css_files = ["custom.css"]
+# Default to pure-black dark mode on first visit (light toggle still available)
+html_context = {
+    "default_mode": "dark",
+}
+
+html_static_path = ["source/_static"]
+html_css_files = [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+    "css/custom.css",
+]
+html_js_files = [
+    "js/responsive-nav.js",
+]
 
 html_theme_options = {
     "path_to_docs": "docs/",
-    "collapse_navigation": True,
-    "repository_url": "https://github.com/trushant05/sphinx_book_theme_template",
+    "repository_url": repo_url,
+    "repository_branch": "main",
     "use_repository_button": True,
     "use_issues_button": True,
     "use_edit_page_button": True,
-    "show_toc_level": 1,
+    "use_download_button": True,
+    "use_fullscreen_button": True,
     "use_sidenotes": True,
+    "collapse_navigation": False,
+    "navigation_depth": 3,
+    "show_toc_level": 2,
+    "home_page_in_toc": True,
     "logo": {
-        "text": "Sphinx Book Theme Template"
+        "text": project,
+        "image_dark": "source/_static/images/logo.svg",
+        "image_light": "source/_static/images/logo.svg",
     },
     "icon_links": [
-            {
-                "name": "GitHub",
-                "url": "https://github.com/trushant05/sphinx_book_theme_template",
-                "icon": "fa-brands fa-square-github",
-                "type": "fontawesome",
-            },
-            {
-                "name": "Isaac Sim",
-                "url": "https://developer.nvidia.com/isaac-sim",
-                "icon": "https://img.shields.io/badge/IsaacSim-4.5.0-silver.svg",
-                "type": "url",
-            },
-            {
-                "name": "Stars",
-                "url": "https://img.shields.io/github/stars/trushant05/sphinx_book_theme_template?color=fedcba",
-                "icon": "https://img.shields.io/github/stars/trushant05/sphinx_book_theme_template?color=fedcba",
-                "type": "url",
-            },
-        ],
-        "icon_links_label": "Quick Links",
-    }
+        {
+            "name": "GitHub",
+            "url": repo_url,
+            "icon": "fa-brands fa-github",
+            "type": "fontawesome",
+        },
+        {
+            "name": "Issues",
+            "url": f"{repo_url}/issues",
+            "icon": "fa-solid fa-circle-dot",
+            "type": "fontawesome",
+        },
+    ],
+    "icon_links_label": "Project Links",
+}
 
 html_sidebars = {
-    "**": ["navbar-logo.html", "versioning.html", "icon-links.html", "search-field.html", "sbt-sidebar-nav.html"]
+    "**": [
+        "navbar-logo.html",
+        "icon-links.html",
+        "search-button-field.html",
+        "versioning.html",
+        "sbt-sidebar-nav.html",
+    ]
 }
