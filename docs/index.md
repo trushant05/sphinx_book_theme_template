@@ -57,7 +57,7 @@ Clean driver boundary (`--mode hardware`) with explicit `--confirm` safety gatin
 
 ## 60-Second Quickstart
 
-Select your operating system once—every command block across the documentation updates automatically.
+Select your operating system once, and every command block across the documentation updates automatically.
 
 ::::{tab-set}
 :sync-group: platform
